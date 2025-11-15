@@ -1,0 +1,39 @@
+databaseChangeLog:
+  - changeSet:
+      id: 3
+      author: your_name
+      changes:
+        - createTable:
+            tableName: comments
+            columns:
+              - column:
+                  name: id
+                  type: SERIAL
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: text
+                  type: TEXT
+                  constraints:
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: BIGINT # Храним как timestamp
+                  constraints:
+                    nullable: false
+              - column:
+                  name: author_id
+                  type: INT
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_comments_users
+                    references: users(id)
+              - column:
+                  name: ad_id
+                  type: INT
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_comments_ads
+                    references: ads(id)
