@@ -1,19 +1,20 @@
 package example.src.main.java.ru.skypro.homework.model;
 
 import lombok.Data;
-import your.package.name.dto.Role;
+import javax.management.relation.Role;
 import javax.persistence.*;
 import java.util.List;
 
-@Data
 @Entity
 @Table(name = "users")
+@Data
 public class UserEntity {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
-    private String email;
+    private String email; // Он же username
     private String password;
     private String firstName;
     private String lastName;
